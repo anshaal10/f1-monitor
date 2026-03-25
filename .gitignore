@@ -42,5 +42,5 @@ next-env.d.ts
 
 .gemini/
 node_modules/
-.env.local
 .next/
+.env.local
