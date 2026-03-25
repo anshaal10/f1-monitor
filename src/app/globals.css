@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  /* ─── Core palette ─── */
+  --bg-primary: #0D0D12;
+  --bg-surface: #15151E;
+  --bg-card: #1A1A28;
+  --bg-card-hover: #222233;
+  --bg-elevated: #252538;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.1);
+
+  /* ─── Text ─── */
+  --text-primary: #F0F0F5;
+  --text-secondary: #A0A0B8;
+  --text-muted: #6B6B80;
+  --text-accent: #E8002D;
+
+  /* ─── Accent ─── */
+  --f1-red: #E8002D;
+  --f1-red-glow: rgba(232, 0, 45, 0.25);
+
+  /* ─── Sector colours ─── */
+  --sector-purple: #A855F7;
+  --sector-green: #22C55E;
+  --sector-yellow: #FACC15;
+
+  /* ─── Flags ─── */
+  --flag-green: #22C55E;
+  --flag-yellow: #FACC15;
+  --flag-red: #EF4444;
+  --flag-chequered: #FFFFFF;
+
+  /* ─── Status ─── */
+  --status-connected: #22C55E;
+  --status-connecting: #FACC15;
+  --status-disconnected: #EF4444;
+
+  /* ─── Spacing / Radius ─── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-card-hover: var(--bg-card-hover);
+  --color-elevated: var(--bg-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-medium: var(--border-medium);
+  --color-f1-red: var(--f1-red);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ─── Base ─── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Glassmorphism card ─── */
+.glass-card {
+  background: rgba(26, 26, 40, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Glow effects ─── */
+.glow-red {
+  box-shadow: 0 0 20px var(--f1-red-glow), 0 0 60px rgba(232, 0, 45, 0.08);
+}
+
+/* ─── Flag pulse animations ─── */
+@keyframes flag-pulse-green {
+  0%, 100% { background-color: var(--flag-green); }
+  50% { background-color: rgba(34, 197, 94, 0.6); }
+}
+@keyframes flag-pulse-yellow {
+  0%, 100% { background-color: var(--flag-yellow); }
+  50% { background-color: rgba(250, 204, 21, 0.6); }
+}
+@keyframes flag-pulse-red {
+  0%, 100% { background-color: var(--flag-red); }
+  50% { background-color: rgba(239, 68, 68, 0.5); }
+}
+@keyframes flag-pulse-sc {
+  0%, 100% { background-color: var(--flag-yellow); }
+  50% { background-color: rgba(250, 204, 21, 0.3); }
+}
+
+.flag-green  { animation: flag-pulse-green 2s ease-in-out infinite; }
+.flag-yellow { animation: flag-pulse-yellow 1s ease-in-out infinite; }
+.flag-red    { animation: flag-pulse-red 0.8s ease-in-out infinite; }
+.flag-sc     { animation: flag-pulse-sc 1.5s ease-in-out infinite; }
+
+/* ─── Connection status indicator ─── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ─── Leaderboard row hover ─── */
+.leaderboard-row {
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.leaderboard-row:hover {
+  background-color: var(--bg-card-hover);
+  transform: translateX(2px);
+}
+
+/* ─── Sector colour classes ─── */
+.sector-purple { color: var(--sector-purple); }
+.sector-green  { color: var(--sector-green); }
+.sector-yellow { color: var(--sector-yellow); }
+
+/* ─── Tyre indicator ─── */
+.tyre-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+/* ─── Fade-in animation ─── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+/* ─── Slide-in for race control messages ─── */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out both;
+}
+
+/* ─── Shimmer loading ─── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg,
+    var(--bg-card) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
